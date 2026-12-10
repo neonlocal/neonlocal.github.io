@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi des demandes de devis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: concret, atelier, sans fioritures
+   IDEA: le tableau d'affichage du bureau des ventes, fiches de devis épinglées par étape
+   PICTURE: le registre des demandes lui-même, une ligne par demande, bandes de sécurité
+   COLOUR and TYPE: acier, noir, jaune sécurité ; Archivo
+   LAYOUT: constat chiffré, tableau de suivi, puis ce que fait la version automatique */
+:root{color-scheme:light dark;--bg:light-dark(#eceeef,#121416);--panel:light-dark(#fff,#1d2023);--ink:light-dark(#111315,#eef0f1);--mute:light-dark(#5a6168,#a3abb2);--line:light-dark(#cdd2d6,#343a40);--y:#f5c400;--hot:light-dark(#b42318,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#111315 18px 36px)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.lede{color:var(--mute);margin:0;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--y);padding:12px 14px}
+.kpi b{display:block;font-size:34px;line-height:1.05;font-weight:800}
+.kpi span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="stripe"></div>
+<header class="band">
+  <div class="top">
+    <div>
+      <p class="note" style="margin:0 0 8px">Pour MDM · Masse Diffusion Manutention</p>
+      <h1>13 acheteurs vous ont demandé un devis en ligne. Qui les a relancés&nbsp;?</h1>
+      <p class="lede">Ces demandes sont publiques sur votre page Usine Nouvelle. Chacune vient d'un acheteur qui a déjà un besoin. Ce tableau montre comment les suivre toutes, au même endroit, sans en oublier une.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="kT">0</b><span>à traiter</span></div>
+      <div class="kpi"><b id="kR">0</b><span>relances dues</span></div>
+      <div class="kpi"><b id="kG">0</b><span>gagnées</span></div>
+    </div>
+  </div>
+  <p class="note">Démo : les demandes et leurs dates viennent de votre page publique Usine Nouvelle (septembre 2025 à juillet 2026). Les étapes de suivi sont à remplir : changez l'étape d'une ligne pour voir le tableau réagir.</p>
+</header>
+
+<style>
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.steps span{background:var(--panel);border:1px solid var(--line);padding:6px 12px;font-size:15px}
+.steps b{margin-left:6px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:3px solid var(--ink)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.d{white-space:nowrap;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border:1px solid var(--ink);white-space:nowrap}
+.tag.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;min-width:150px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.rl{font-size:14px;color:var(--hot);font-weight:600;white-space:nowrap}
+@media(max-width:700px){table{font-size:14px}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}td{border:0;padding:0}td.q{grid-column:1/-1}td.s{grid-column:1/-1}}
+</style>
+<main class="band" style="padding-top:0">
+  <div class="steps" id="steps"></div>
+  <table><thead><tr><th>Reçue le</th><th>Demande</th><th>Signal</th><th>Étape</th><th>Relance</th></tr></thead><tbody id="board"></tbody></table>
+</main>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:3px solid var(--ink);padding-top:20px}
+.how p{margin:0;color:var(--mute)}
+.how b{color:var(--ink);display:block;margin-bottom:4px}
+@media(max-width:800px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band">
+  <h2>Ce que fait la version automatique</h2>
+  <div class="how">
+    <p><b>Tout arrive au même endroit</b>Les demandes de votre site, d'Usine Nouvelle, de Hellopro et de Batiproduits tombent seules dans ce tableau, avec le produit et la quantité.</p>
+    <p><b>Personne n'est oublié</b>Une demande sans devis après 48 heures, ou un devis sans réponse après 3 jours, est signalée au bon commercial, terrain ou sédentaire.</p>
+    <p><b>Vous savez ce qui marche</b>Chaque mois : combien de demandes, combien de devis, combien de commandes, et par quelle source.</p>
+  </div>
+  <p class="note">Démo réalisée par Elhadji Camara, automatisation et IA pour PME · 07 45 31 33 25</p>
+</footer>
+<div class="stripe"></div>
+
+<script>
+{
+const ST=["À traiter","Devis envoyé","Relancé","Gagné","Perdu"];
+const D=[
+["2026-07-24","Devis : dérouleur métreur de liner et membrane",[]],
+["2026-07-01","Certificat de conformité alimentaire pour un article couleur jaune",[]],
+["2026-06-17","6 chariots acier, 4 côtés grillagés (MALIMO)",["Quantité"]],
+["2026-03-10","Barrières de sécurité : devis pour 75 et 100 unités, livraison à Saint-Étienne-du-Bois",["Gros volume"]],
+["2026-01-28","Sécurité pour une zone de chargement à l'étage, largeur 4 500 mm",["Projet"]],
+["2026-01-20","Demande de documentation",[]],
+["2025-10-27","Devis : dérouleur ergonomique",[]],
+["2025-10-21","Devis et délais pour 10 caisses-palettes en plastique",["Quantité"]],
+["2025-10-20","Devis : caisse-palette en plastique",[]],
+["2025-10-14","Prix et frais de livraison : caisses-palettes",[]],
+["2025-09-28","Achat immédiat : caisse-palette en plastique",["Achat immédiat"]],
+["2025-09-23","Prix pour 20 caisses-palettes en plastique",["Quantité"]],
+["2025-09-02","Une dizaine de caisses-palettes grillagées d'occasion",["Quantité"]]
+];
+const KEY="mdm-demo-steps";
+let steps={},sent={};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");steps=s.steps||{};sent=s.sent||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({steps,sent}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=iso=>{const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const iso=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const due=i=>{if(steps[i]!=="Devis envoyé"||!sent[i])return null;const [y,m,d]=sent[i].split('-').map(Number);return new Date(y,m-1,d+3)};
+const board=document.getElementById('board');
+function draw(){
+  let r=0;
+  board.innerHTML=D.map((x,i)=>{const st=steps[i]||"À traiter";const dd=due(i);const late=dd&&dd<=today();if(late)r++;
+    return `<tr><td class="d">${fmt(x[0])}</td><td class="q">${esc(x[1])}</td><td>${x[2].map(t=>`<span class="tag ${t==='Achat immédiat'||t==='Gros volume'?'hot':''}">${esc(t)}</span>`).join(' ')}</td><td class="s"><select data-i="${i}" aria-label="Étape de la demande du ${fmt(x[0])}">${ST.map(s=>`<option${s===st?' selected':''}>${esc(s)}</option>`).join('')}</select></td><td>${dd?`<span class="rl">${late?'À relancer aujourd\'hui':'Le '+fmt(iso(dd))}</span>`:''}</td></tr>`}).join('');
+  document.getElementById('steps').innerHTML=ST.map(st=>`<span>${esc(st)}<b>${D.filter((x,i)=>(steps[i]||"À traiter")===st).length}</b></span>`).join('');
+  document.getElementById('kT').textContent=D.filter((x,i)=>(steps[i]||"À traiter")==="À traiter").length;
+  document.getElementById('kR').textContent=r;
+  document.getElementById('kG').textContent=D.filter((x,i)=>steps[i]==="Gagné").length;
+}
+board.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const i=s.dataset.i;steps[i]=s.value;if(s.value==="Devis envoyé")sent[i]=iso(today());save();draw()});
+draw();
+}
+</script>
+</body>
+</html>

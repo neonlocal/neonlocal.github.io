@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipeline annonceurs multi-marques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux mais précis, une régie qui parle aux familles
+   IDEA: le carnet de commandes de la régie, une ligne par annonceur, une pastille par marque
+   PICTURE: la barre des montants par marque en tête, puis le tableau des opportunités
+   COLOUR and TYPE: rose poudré, prune, blanc ; DM Sans
+   LAYOUT: constat, montants par marque, formulaire, tableau, ventes croisées, version automatique */
+:root{color-scheme:light dark;--bg:light-dark(#fbeef0,#1b1216);--panel:light-dark(#fff,#261a20);--ink:light-dark(#2a1420,#f6e9ee);--mute:light-dark(#7a5b68,#c3a7b2);--line:light-dark(#efd3da,#41303a);--plum:light-dark(#7a1f4d,#ff8fc0);--b1:#e8547f;--b2:#7a1f4d;--b3:#f29e4c;--b4:#3f8f6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.br{background:var(--panel);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.br i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.br b{display:block;font-size:30px;line-height:1.1;margin-top:6px;white-space:nowrap}
+.br small{color:var(--mute)}
+.meter{height:8px;border-radius:8px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter span{display:block;height:100%}
+@media(max-width:800px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band">
+  <p class="note" style="margin:0 0 8px">Pour La Boîte Rose · Groupe Family Service</p>
+  <h1>Vos quatre marques, un seul suivi commercial</h1>
+  <p style="color:var(--mute);max-width:64ch;margin:0">Avec La Boîte Rose, YooMum, Alimentation Grossesse &amp; Bébé et Happy!, chaque annonceur peut acheter plus d'une marque. Ce suivi montre où en est chaque opportunité, ce que pèse chaque marque, et quoi proposer en plus à ceux qui achètent déjà.</p>
+  <div class="brands" id="brands"></div>
+  <p class="note">Les opportunités déjà présentes sont des exemples pour la démo, pas vos vrais clients. Ajoutez les vôtres avec le formulaire.</p>
+</header>
+
+<style>
+form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;align-items:end}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
+fieldset{grid-column:1/-1;order:2;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+fieldset legend{font-size:13px;color:var(--mute);margin-bottom:4px}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:999px}
+.ck input{min-height:auto}
+form button{order:1}
+button{background:var(--plum);color:#fff;border-color:var(--plum);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{font-size:13px;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap}
+.dot{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0;white-space:nowrap}
+.x{min-height:36px;background:transparent;color:var(--mute);border-color:var(--line);font-weight:400}
+.scroll{overflow-x:auto}
+@media(max-width:900px){form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;border-bottom:1px solid var(--line)}td{border:0;padding:0}td.full{grid-column:1/-1}}
+</style>
+<main class="band" style="padding-top:0">
+  <h2>Opportunités</h2>
+  <form id="f">
+    <label>Annonceur<input id="a" required placeholder="Nom de l'annonceur"></label>
+    <label>Agence média<input id="ag" placeholder="Agence, ou en direct"></label>
+    <fieldset><legend>Marques proposées</legend><div id="cks" style="display:contents"></div></fieldset>
+    <label>Étape<select id="st"></select></label>
+    <label>Montant estimé (€)<input id="m" type="number" min="0" step="500" inputmode="numeric" placeholder="0"></label>
+    <button type="submit">Ajouter</button>
+  </form>
+  <div class="scroll"><table><thead><tr><th>Annonceur</th><th>Agence</th><th>Marques</th><th>Étape</th><th>Montant</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+
+<style>
+.xs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xs div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.xs b{display:block}
+.xs p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--plum);padding-top:20px}
+.how p{margin:0;color:var(--mute)}.how b{color:var(--ink);display:block;margin-bottom:4px}
+@media(max-width:800px){.xs,.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <h2>Ventes croisées à proposer</h2>
+  <div class="xs" id="xs"></div>
+</section>
+<footer class="band" style="padding-top:0">
+  <h2>Ce que fait la version complète</h2>
+  <div class="how">
+    <p><b>Toute l'équipe sur la même vue</b>Directeur commercial, grands comptes, alternants et nouveau business developer suivent les mêmes opportunités, sans fichiers éparpillés.</p>
+    <p><b>Relances automatiques</b>Une proposition sans réponse depuis 7 jours remonte au bon commercial, avec un brouillon de relance prêt à envoyer.</p>
+    <p><b>Chiffres prêts pour la direction</b>Chaque lundi : montant signé et en cours, par marque, par agence et par commercial.</p>
+  </div>
+  <p class="note" style="margin-top:28px">Démo réalisée par Elhadji Camara, automatisation et IA pour PME · 07 45 31 33 25</p>
+</footer>
+
+<script>
+{
+const B=[["La Boîte Rose","var(--b1)"],["YooMum","var(--b2)"],["Alimentation Grossesse & Bébé","var(--b3)"],["Happy!","var(--b4)"]];
+const ST=["Premier contact","Proposition envoyée","Négociation","Signé","Perdu"];
+const SEED=[
+{a:"Exemple : marque de lait infantile",ag:"Agence média A",b:[0,2],st:"Négociation",m:18000},
+{a:"Exemple : marque de couches",ag:"En direct",b:[0],st:"Signé",m:24000},
+{a:"Exemple : mutuelle santé famille",ag:"Agence média B",b:[1],st:"Proposition envoyée",m:9000},
+{a:"Exemple : marque de soins bébé",ag:"Agence média A",b:[3],st:"Premier contact",m:6000},
+{a:"Exemple : poussettes et sièges auto",ag:"En direct",b:[0,1],st:"Proposition envoyée",m:12000}
+];
+const KEY="lbr-demo-opps";
+let O;try{O=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!Array.isArray(O))O=SEED.map(x=>({...x}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(O))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+document.getElementById('cks').innerHTML=B.map((b,i)=>`<label class="ck"><input type="checkbox" value="${i}">${esc(b[0])}</label>`).join('');
+document.getElementById('st').innerHTML=ST.map(s=>`<option>${esc(s)}</option>`).join('');
+function draw(){
+  const live=O.filter(o=>o.st!=="Perdu");
+  const per=B.map((b,i)=>live.filter(o=>o.b.includes(i)).reduce((s,o)=>s+(+o.m||0)/o.b.length,0));
+  const max=Math.max(1,...per);
+  document.getElementById('brands').innerHTML=B.map((b,i)=>`<div class="br"><i style="background:${b[1]}"></i>${esc(b[0])}<b>${eur(per[i])}</b><small>en cours et signé</small><div class="meter"><span style="width:${(per[i]/max*100).toFixed(0)}%;background:${b[1]}"></span></div></div>`).join('');
+  document.getElementById('rows').innerHTML=O.length?O.map((o,k)=>`<tr><td class="full"><b>${esc(o.a)}</b></td><td>${esc(o.ag||'')}</td><td class="full">${o.b.map(i=>`<span class="dot" style="background:${B[i][1]}">${esc(B[i][0])}</span>`).join('')}</td><td><select data-k="${k}" aria-label="Étape">${ST.map(s=>`<option${s===o.st?' selected':''}>${esc(s)}</option>`).join('')}</select></td><td class="n">${eur(+o.m||0)}</td><td><button class="x" data-del="${k}" aria-label="Supprimer">Retirer</button></td></tr>`).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--mute)">Aucune opportunité pour l'instant.</td></tr>`;
+  const xs=O.filter(o=>o.st==="Signé"||o.st==="Négociation").map(o=>({o,miss:B.map((b,i)=>i).filter(i=>!o.b.includes(i))})).filter(x=>x.miss.length).slice(0,6);
+  document.getElementById('xs').innerHTML=xs.length?xs.map(({o,miss})=>`<div><b>${esc(o.a)}</b><p>Achète déjà ${o.b.map(i=>esc(B[i][0])).join(' et ')}. À proposer : ${miss.map(i=>esc(B[i][0])).join(', ')}.</p></div>`).join(''):`<div><p>Les annonceurs signés ou en négociation apparaîtront ici avec les marques qu'ils n'achètent pas encore.</p></div>`;
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const b=[...document.querySelectorAll('#cks input:checked')].map(x=>+x.value);
+  if(!b.length){alertBox();return}
+  O.unshift({a:document.getElementById('a').value.trim(),ag:document.getElementById('ag').value.trim(),b,st:document.getElementById('st').value,m:+document.getElementById('m').value||0});
+  e.target.reset();save();draw()});
+function alertBox(){const l=document.querySelector('fieldset legend');l.textContent='Choisissez au moins une marque';l.style.color='var(--plum)'}
+document.getElementById('rows').addEventListener('change',e=>{const s=e.target.closest('select[data-k]');if(!s)return;O[+s.dataset.k].st=s.value;save();draw()});
+document.getElementById('rows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;O.splice(+d.dataset.del,1);save();draw()});
+draw();
+}
+</script>
+</body>
+</html>
