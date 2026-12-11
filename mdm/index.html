@@ -73,6 +73,26 @@ select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 </main>
 
 <style>
+.new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.new article{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--y);padding:14px 16px}
+.new h3{margin:0 0 4px;font-size:18px}
+.new .w{font-size:14px;color:var(--mute);margin:0 0 8px}
+.new p{margin:0 0 8px;font-size:15px}
+.new a{color:var(--ink);font-size:14px}
+@media(max-width:800px){.new{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <h2>Offert : 4 nouveaux sites logistiques à équiper près de chez vous</h2>
+  <p style="color:var(--mute);margin:0 0 16px;max-width:70ch">Un entrepôt qui ouvre achète d'un coup ses caisses-palettes, ses rétentions et ses absorbants. Voici ceux qui viennent d'ouvrir ou qui ouvrent en Île-de-France, repérés dans la presse logistique.</p>
+  <div class="new">
+    <article><h3>Motul et FM Logistic, Nangis (77)</h3><p class="w">Hub de 45 000 m², mis en service par étapes jusqu'en juillet 2026</p><p>Distributeur de lubrifiants : stockage de liquides, donc besoins en bacs de rétention et en absorbants.</p><a href="https://strategieslogistique.com/Motul-ouvre-une-plateforme-de-45,15863">Source : Stratégies Logistique</a></article>
+    <article><h3>Jung Logistique pour Carlsberg, Tournan-en-Brie (77)</h3><p class="w">Entrepôt de 30 000 m² livré le 1er décembre 2026</p><p>Site qui démarre en ce moment, à 20 minutes de Bussy : c'est le moment où l'équipement se décide.</p><a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-09-argan-livre-un-entrepot-logistique-en-seine-et-marne.html">Source : Option Finance</a></article>
+    <article><h3>IKEA, Limay (78)</h3><p class="w">Centre de distribution de 60 000 m², inauguré le 18 novembre 2026</p><p>Montée en charge jusqu'en 2030, avec 350 emplois prévus : des besoins de stockage qui vont grandir.</p><a href="https://mesinfos.fr/78520-limay/a-limay-ikea-inaugure-son-deuxieme-plus-grand-centre-logistique-de-france-343722.html">Source : La Semaine de l'Île-de-France</a></article>
+    <article><h3>GLP, Saint-Witz (95)</h3><p class="w">Deux bâtiments, 48 000 m² au total, livraison prévue fin 2026</p><p>Les futurs locataires vont s'installer dans les prochains mois : à approcher dès leur arrivée.</p><a href="https://strategieslogistique.com/GLP-construira-48-000-m2-d,14696">Source : Stratégies Logistique</a></article>
+  </div>
+</section>
+
+<style>
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:3px solid var(--ink);padding-top:20px}
 .how p{margin:0;color:var(--mute)}
 .how b{color:var(--ink);display:block;margin-bottom:4px}

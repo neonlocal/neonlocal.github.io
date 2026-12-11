@@ -83,7 +83,7 @@ td.co b{display:block}td.co small{color:var(--mute)}
   </div>
   <div class="scroll">
     <table class="stack" id="t">
-      <thead><tr><th>Priorité</th><th>Entreprise</th><th>Poste</th><th>Lieu</th><th>Pourquoi l'appeler</th><th>Source</th></tr></thead>
+      <thead><tr><th>Priorité</th><th>Entreprise</th><th>Poste</th><th>Lieu</th><th>Pourquoi l'appeler</th><th>Qui viser</th><th>Source</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -103,26 +103,27 @@ footer .note{margin-top:28px}
     <p><b>Trié pour vous</b>Chaque offre reçoit une priorité : taille de l'entreprise, poste de direction ou non, recrutement en direct ou déjà confié à un cabinet.</p>
     <p><b>Prêt à appeler</b>Les priorités A arrivent dans votre boîte mail et dans votre CRM, avec le bon interlocuteur et un premier message à relire.</p>
   </div>
+  <p class="note" style="margin-top:20px">Les noms et coordonnées directes des décideurs pour les priorités A sont disponibles sur simple demande, par mail ou par téléphone.</p>
   <p class="note">Démo réalisée par Elhadji Camara, automatisation et IA pour PME · 07 45 31 33 25</p>
 </footer>
 
 <script>
 {
 const D=[
-["A","iad","Réseau immobilier","Responsable Achats","Achats","Paris","Structure sa fonction Achats, poste rattaché au COO, avec un acheteur junior à manager.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/iad/jobs/responsable-achats-h-f_paris"],
-["A","APL Data Center","Ingénierie de data centers","Responsable Achats","Achats","Montrouge (92)","PME/ETI en croissance qui confie toute sa stratégie achats à une seule personne.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/apl-data-center/jobs/responsable-achats-f-h_montrouge"],
-["A","GROUPE GTH","PME produit","Chief Operations Officer","Opérations","Paris","CODIR en construction : directions marketing et commerciale aussi en recrutement. Plusieurs postes à pourvoir.","Paris Emplois","https://www.paris-emplois.com/emplois/84081283.html"],
-["A","Respire","45 collaborateurs","Responsable Logistique & Transport","Logistique","Paris","Petite équipe supply qui se structure, en binôme avec le Manager Supply Aval.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/respire/jobs/responsable-logistique-transport_paris"],
-["A","TASTER","Restauration livrée, Paris Londres Bruxelles","Supply Chain Manager","Supply chain","Paris","Poste de management supply en direct, profil QSR ou FMCG recherché.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/taster/jobs/responsable-supply-chain-paris_paris"],
-["B","Amalo","","Responsable supply chain","Supply chain","Neuilly-sur-Seine (92)","Poste clé en CDI, publié en septembre : à relancer s'il n'est toujours pas pourvu.","Meteojob","https://www.meteojob.com/%C3%8Ele-De-France-Emploi-Supply-Chain-Manager"],
-["B","HelloFresh France","Livraison de repas, 140 collaborateurs","Senior Supply Chain Manager","Supply chain","Lisses (91)","Profil senior recherché sur un centre de distribution.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/picnic/jobs/supply-chain-graduate-program-septembre-2026_moissy-cramayel"],
-["B","Potel et Chabot","Traiteur","Responsable de quai","Logistique","Paris","Recrutement terrain en direct, 42 000 € par an affichés.","Jobijoba","https://www.jobijoba.com/fr/emploi/Logistique/Paris"],
-["C","Hermès","Groupe","Responsable Supply Chain, pôle métaux","Supply chain","Châtillon (92)","Membre du comité de direction, déploiement d'un nouvel ERP.","ZipRecruiter","https://www.ziprecruiter.fr/jobs/627555357-cdi-responsable-supply-chain-pole-franche-comte-h-f-a-hermes"],
-["C","TotalEnergies","Groupe","Responsable Supply Chain, pilotage","Supply chain","Bondoufle (91)","Fourchette de 50 000 à 70 000 € affichée.","Trabajo","https://fr.trabajo.org/offre-2260-6f351a9afdfd92226c60ddd9bc95f2fe"],
-["C","Hutchinson","Groupe, 40 000 collaborateurs","Responsable Approvisionnement","Supply chain","Bondoufle (91)","Pilote tout le service approvisionnement.","Trabajo","https://fr.trabajo.org/offre-2260-6f351a9afdfd92226c60ddd9bc95f2fe"],
-["C","Rexel France","Groupe","Responsable Achat, câbles et conduits","Achats","Paris 17e","Gestion d'un portefeuille fournisseurs.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/rexel-france/jobs/responsable-achat-h-f-cdi-paris-17eme_paris"],
-["C","Sfil","Banque publique","Responsable du pôle achat","Achats","Paris","Encadre les acheteurs de la banque.","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/sfil/jobs/cdi-responsable-du-pole-achat-f-h_paris"],
-["C","Sysco","Groupe","Responsable contrôle de gestion supply chain","Supply chain","Rungis (94)","4 710 € par mois affichés.","Indeed","https://fr.indeed.com/q-responsable-scm-supply-chain-management-l-%C3%8Ele-de-france-emplois.html"]
+["A","iad","Réseau immobilier","Responsable Achats","Achats","Paris","Structure sa fonction Achats, poste rattaché au COO, avec un acheteur junior à manager.","Le COO","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/iad/jobs/responsable-achats-h-f_paris"],
+["A","APL Data Center","Ingénierie de data centers, environ 315 salariés","Responsable Achats","Achats","Montrouge (92)","ETI en forte croissance qui confie toute sa stratégie achats à une seule personne. Standard : 01 84 25 62 11.","La direction générale","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/apl-data-center/jobs/responsable-achats-f-h_montrouge"],
+["A","GROUPE GTH","Groupe familial santé, 20 à 49 salariés","Chief Operations Officer","Opérations","Paris 15e","CODIR en construction : directions marketing et commerciale aussi en recrutement. Plusieurs postes à pourvoir.","La direction générale","Paris Emplois","https://www.paris-emplois.com/emplois/84081283.html"],
+["A","Respire","45 collaborateurs","Responsable Logistique & Transport","Logistique","Paris","Petite équipe supply qui se structure, en binôme avec le Manager Supply Aval.","Les fondateurs","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/respire/jobs/responsable-logistique-transport_paris"],
+["A","TASTER","Restauration livrée, Paris Londres Bruxelles","Supply Chain Manager","Supply chain","Paris","Poste de management supply en direct, profil QSR ou FMCG recherché.","Le directeur des opérations","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/taster/jobs/responsable-supply-chain-paris_paris"],
+["B","Amalo","","Responsable supply chain","Supply chain","Neuilly-sur-Seine (92)","Poste clé en CDI, publié en septembre : à relancer s'il n'est toujours pas pourvu.","La direction générale","Meteojob","https://www.meteojob.com/%C3%8Ele-De-France-Emploi-Supply-Chain-Manager"],
+["B","HelloFresh France","Livraison de repas, 140 collaborateurs","Senior Supply Chain Manager","Supply chain","Lisses (91)","Profil senior recherché sur un centre de distribution.","Le directeur des opérations France","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/picnic/jobs/supply-chain-graduate-program-septembre-2026_moissy-cramayel"],
+["B","Potel et Chabot","Traiteur","Responsable de quai","Logistique","Paris","Recrutement terrain en direct, 42 000 € par an affichés.","Le directeur logistique","Jobijoba","https://www.jobijoba.com/fr/emploi/Logistique/Paris"],
+["C","Hermès","Groupe","Responsable Supply Chain, pôle métaux","Supply chain","Châtillon (92)","Membre du comité de direction, déploiement d'un nouvel ERP.","La DRH du pôle","ZipRecruiter","https://www.ziprecruiter.fr/jobs/627555357-cdi-responsable-supply-chain-pole-franche-comte-h-f-a-hermes"],
+["C","TotalEnergies","Groupe","Responsable Supply Chain, pilotage","Supply chain","Bondoufle (91)","Fourchette de 50 000 à 70 000 € affichée.","Le recrutement interne","Trabajo","https://fr.trabajo.org/offre-2260-6f351a9afdfd92226c60ddd9bc95f2fe"],
+["C","Hutchinson","Groupe, 40 000 collaborateurs","Responsable Approvisionnement","Supply chain","Bondoufle (91)","Pilote tout le service approvisionnement.","Le recrutement interne","Trabajo","https://fr.trabajo.org/offre-2260-6f351a9afdfd92226c60ddd9bc95f2fe"],
+["C","Rexel France","Groupe","Responsable Achat, câbles et conduits","Achats","Paris 17e","Gestion d'un portefeuille fournisseurs.","Le directeur achats","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/rexel-france/jobs/responsable-achat-h-f-cdi-paris-17eme_paris"],
+["C","Sfil","Banque publique","Responsable du pôle achat","Achats","Paris","Encadre les acheteurs de la banque.","Le directeur achats","Welcome to the Jungle","https://www.welcometothejungle.com/fr/companies/sfil/jobs/cdi-responsable-du-pole-achat-f-h_paris"],
+["C","Sysco","Groupe","Responsable contrôle de gestion supply chain","Supply chain","Rungis (94)","4 710 € par mois affichés.","Le directeur supply chain","Indeed","https://fr.indeed.com/q-responsable-scm-supply-chain-management-l-%C3%8Ele-de-france-emplois.html"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let f='tout',onlyA=false,q='';
@@ -134,7 +135,7 @@ document.getElementById('kC').textContent=count('C');
 function draw(){
   const ql=q.trim().toLowerCase();
   const list=D.filter(r=>(f==='tout'||r[4]===f)&&(!onlyA||r[0]==='A')&&(!ql||(r[1]+' '+r[5]+' '+r[3]).toLowerCase().includes(ql)));
-  rows.innerHTML=list.length?list.map(r=>`<tr><td><span class="p ${esc(r[0])}">${esc(r[0])}</span></td><td class="co"><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:''}</td><td>${esc(r[3])}</td><td>${esc(r[5])}</td><td class="why">${esc(r[6])}</td><td class="src"><a href="${esc(r[8])}" target="_blank" rel="noopener">${esc(r[7])}</a></td></tr>`).join(''):`<tr><td colspan="6" class="empty">Aucune offre ne correspond à ce filtre.</td></tr>`;
+  rows.innerHTML=list.length?list.map(r=>`<tr><td><span class="p ${esc(r[0])}">${esc(r[0])}</span></td><td class="co"><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:''}</td><td>${esc(r[3])}</td><td>${esc(r[5])}</td><td class="why">${esc(r[6])}</td><td>${esc(r[7])}</td><td class="src"><a href="${esc(r[9])}" target="_blank" rel="noopener">${esc(r[8])}</a></td></tr>`).join(''):`<tr><td colspan="7" class="empty">Aucune offre ne correspond à ce filtre.</td></tr>`;
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 const oa=document.getElementById('onlyA');
