@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commerces parisiens mis en demeure, novembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#121314);--panel:light-dark(#fff,#1c1d1f);--ink:light-dark(#141414,#eeeeec);--mute:light-dark(#5d5f63,#a4a7ab);--line:light-dark(#d9d7d0,#34363a);--acc:#1f6feb;--acc2:#cf222e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.bar{height:10px;background:var(--acc)}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 10px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.07;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);padding:14px 16px;border-radius:6px}
+.stat b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.tools input,.tools select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 220px}
+.count{font-size:14px;color:var(--mute)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr:hover td{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);white-space:nowrap}
+.tag.hot{background:color-mix(in srgb,var(--acc2) 22%,transparent)}
+a{color:inherit}
+td select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cols p{margin:6px 0 0;color:var(--mute)}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:var(--mute)}
+footer{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="bar"></div>
+
+<section class="band">
+<p class="kicker">Préparé pour le CNFCE · décembre 2026</p>
+<h1>30 commerces parisiens mis en demeure pour leur hygiène en novembre</h1>
+<p class="lede">Chaque établissement de cette liste a reçu un contrôle sanitaire classé « à améliorer », suivi d'une mise en demeure. Ils doivent corriger vite, et la formation hygiène alimentaire est la première chose que l'inspecteur reviendra vérifier.</p>
+<div class="stats">
+<div class="stat"><b>30</b><span>mises en demeure à Paris entre le 4 et le 18 novembre 2026</span></div>
+<div class="stat"><b>20</b><span>restaurants</span></div>
+<div class="stat"><b>6</b><span>boulangeries-pâtisseries</span></div>
+<div class="stat"><b>229</b><span>établissements parisiens classés « à améliorer » dans les données publiques</span></div>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="panel">
+<div class="tools"><input id="q" placeholder="Chercher un nom, une rue"><select id="f"><option value="all">Toutes les activités</option><option value="Restaurant">Restaurants</option><option value="Boulangerie-Pâtisserie">Boulangeries</option><option value="autre">Commerces alimentaires</option></select><span class="count" id="cnt"></span></div>
+<div class="tw"><table><thead><tr><th data-k="date">Contrôle</th><th data-k="nom" data-d="asc">Établissement</th><th data-k="act" data-d="asc">Activité</th><th data-k="adr" data-d="asc">Adresse</th><th data-k="arr" data-d="asc">Arr.</th><th>Suivi</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="src">Résultats publiés par le ministère de l'Agriculture (Alim'confiance). Le résultat reste affiché un an : l'établissement le sait, ses clients aussi.</p>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="cols">
+<div class="panel"><h2>Pourquoi ils achètent</h2><p>Tout restaurant doit compter au moins une personne formée à l'hygiène alimentaire (décret du 24 juin 2011). Après une mise en demeure, le gérant cherche une session rapide, pas un catalogue.</p></div>
+<div class="panel"><h2>Le bon message</h2><p>Une session dans les 15 jours, près de chez eux, avec l'attestation à présenter au contrôle suivant. Le téléphone marche mieux que le mail sur ce public.</p></div>
+<div class="panel"><h2>La version automatique</h2><p>Chaque lundi, les nouveaux établissements mis en demeure à Paris et en Île-de-France arrivent dans votre CRM, avec leur numéro et une relance prête.</p></div>
+</div>
+</section>
+<footer class="band" style="padding-top:0">Source : <a href="https://www.data.gouv.fr/fr/datasets/resultats-des-controles-officiels-sanitaires-dispositif-dinformation-alimconfiance/">Résultats des contrôles officiels sanitaires Alim'confiance, data.gouv.fr</a>. Préparé par Elhadji Camara, 07 45 31 33 25.</footer>
+
+<script>const DATA=[{"id": "c0", "date": "2026-11-18", "nom": "SARL BOULANGERIE FALGUIERE", "act": "Boulangerie-Pâtisserie", "adr": "112 RUE FALGUIERE", "arr": 15}, {"id": "c1", "date": "2026-11-18", "nom": "BOULANGERIE VOUILLE", "act": "Boulangerie-Pâtisserie", "adr": "40 RUE DE VOUILLE", "arr": 15}, {"id": "c2", "date": "2026-11-17", "nom": "LE CAFE KLEBER", "act": "Restaurant", "adr": "4 PLACE DU TROCADERO", "arr": 16}, {"id": "c3", "date": "2026-11-17", "nom": "CAFE DU PALAIS", "act": "Restaurant", "adr": "293 AVENUE DAUMESNIL", "arr": 12}, {"id": "c4", "date": "2026-11-17", "nom": "MON LOUP", "act": "Restaurant", "adr": "114 RUE LA CONDAMINE", "arr": 17}, {"id": "c5", "date": "2026-11-17", "nom": "HAI LONG", "act": "Restaurant", "adr": "8 RUE GODOT DE MAUROY", "arr": 9}, {"id": "c6", "date": "2026-11-17", "nom": "NOUILLE 2", "act": "Restaurant", "adr": "28 RUE GODOT DE MAUROY", "arr": 9}, {"id": "c7", "date": "2026-11-16", "nom": "SICILE AND CO", "act": "Restaurant", "adr": "19 RUE SAINT-ANTOINE", "arr": 4}, {"id": "c8", "date": "2026-11-16", "nom": "CARREFOUR CITY", "act": "Libre service", "adr": "12 RUE DE CHATEAUDUN", "arr": 9}, {"id": "c9", "date": "2026-11-16", "nom": "DESGRANGES", "act": "Boulangerie-Pâtisserie", "adr": "6 RUE DE PASSY", "arr": 16}, {"id": "c10", "date": "2026-11-16", "nom": "GRILLADES ISTAMBUL", "act": "Restaurant", "adr": "106 BOULEVARD JOURDAN", "arr": 14}, {"id": "c11", "date": "2026-11-16", "nom": "XING LONG", "act": "Restaurant", "adr": "Adresse non renseignée", "arr": 11}, {"id": "c12", "date": "2026-11-16", "nom": "YOGURT FACTORY", "act": "Commerce alimentaire", "adr": "3 RUE SAINT MERRI", "arr": 4}, {"id": "c13", "date": "2026-11-16", "nom": "LEONIE HAUTEVILLE", "act": "Boulangerie-Pâtisserie", "adr": "2 PASSAGE EMMA CALVE", "arr": 12}, {"id": "c14", "date": "2026-11-16", "nom": "ALIMENTO", "act": "Restaurant", "adr": "9 RUE DE PONTOISE", "arr": 5}, {"id": "c15", "date": "2026-11-13", "nom": "NINA SUSHI", "act": "Restaurant", "adr": "86 AVENUE DE VILLIERS", "arr": 17}, {"id": "c16", "date": "2026-11-13", "nom": "TORITCHO", "act": "Restaurant", "adr": "47 RUE DU MONTPARNASSE", "arr": 14}, {"id": "c17", "date": "2026-11-12", "nom": "HMA-BIOEXO", "act": "Alimentation générale", "adr": "47 BD BARBES", "arr": 18}, {"id": "c18", "date": "2026-11-12", "nom": "L'HIRONDELLE", "act": "Restaurant", "adr": "42 BOULEVARD HENRI IV", "arr": 4}, {"id": "c19", "date": "2026-11-12", "nom": "BISTROT ANGELO", "act": "Restaurant", "adr": "28 RUE DU SERGENT BAUCHAT", "arr": 12}, {"id": "c20", "date": "2026-11-12", "nom": "BRUNHILDS", "act": "Restaurant", "adr": "55 PASSAGE CHOISEUL", "arr": 2}, {"id": "c21", "date": "2026-11-10", "nom": "GLOBAL ENTREPRISE", "act": "Alimentation générale", "adr": "84 RUE PHILIPPE DE GIRARD", "arr": 18}, {"id": "c22", "date": "2026-11-09", "nom": "FIVE CHICKEN", "act": "Restaurant", "adr": "38 RUE ALPHONSE BERTILLON", "arr": 15}, {"id": "c23", "date": "2026-11-09", "nom": "BOTTICELLI", "act": "Restaurant", "adr": "106 RUE BALARD", "arr": 15}, {"id": "c24", "date": "2026-11-06", "nom": "RESTAURANT JAPONAIS TOMIKI", "act": "Restaurant", "adr": "38 RUE LEGENDRE", "arr": 17}, {"id": "c25", "date": "2026-11-05", "nom": "FIRMIN", "act": "Boulangerie-Pâtisserie", "adr": "5 PLACE DU COLONEL FABIEN", "arr": 10}, {"id": "c26", "date": "2026-11-04", "nom": "TANG GOURMET", "act": "Restaurant", "adr": "188 AVENUE DE CHOISY", "arr": 13}, {"id": "c27", "date": "2026-11-04", "nom": "AU COIN DE LA RUE", "act": "Boulangerie-Pâtisserie", "adr": "31 RUE GUERSANT", "arr": 17}, {"id": "c28", "date": "2026-11-04", "nom": "ZE KIFF", "act": "Restaurant", "adr": "10 RUE DE PENTHIEVRE", "arr": 8}, {"id": "c29", "date": "2026-11-04", "nom": "LA BOLOGNA", "act": "Restaurant", "adr": "147 RUE SAINT-DOMINIQUE", "arr": 7}];const FILTER=(r,f)=>f==='all'||(f==='autre'?(r.act!=='Restaurant'&&r.act!=='Boulangerie-Pâtisserie'):r.act===f);const ROW=r=>'<td class="n">'+r.date.split('-').reverse().join('/')+'</td><td><b>'+r.nom+'</b></td><td>'+r.act+'</td><td>'+r.adr+'</td><td class="n">'+r.arr+'e</td>';
+const KEY="cnfce-suivi";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const STEPS=['À contacter','Appelé','RDV pris','Devis envoyé','Pas intéressé'];
+let sortK="date",sortD=("date"==='km')?1:-1;
+function render(){
+ const q=(document.getElementById('q').value||'').toLowerCase();
+ const f=document.getElementById('f').value;
+ let rows=DATA.filter(r=>FILTER(r,f)&&JSON.stringify(r).toLowerCase().includes(q));
+ rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x>y?1:x<y?-1:0)*sortD});
+ document.getElementById('cnt').textContent=rows.length+' ligne'+(rows.length>1?'s':'');
+ document.getElementById('tb').innerHTML=rows.map(r=>'<tr>'+ROW(r)+'<td><select data-id="'+r.id+'">'+STEPS.map(s=>'<option'+((st[r.id]||STEPS[0])===s?' selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join('');
+}
+document.addEventListener('change',e=>{if(e.target.dataset.id){st[e.target.dataset.id]=e.target.value;save()}else render()});
+document.getElementById('q').addEventListener('input',render);
+document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sortD=(sortK===k)?-sortD:(th.dataset.d==='asc'?1:-1);sortK=k;render()}));
+render();
+</script>
+</body></html>
